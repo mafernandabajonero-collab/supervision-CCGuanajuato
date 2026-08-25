@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0D4F3A" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Cédula Supervisión" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <title>Cédula de Supervisión de Asesoría</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Coordinación de Competitividad · OOAD Guanajuato</p>
+      <h1>Cédula de Supervisión de Asesoría</h1>
+      <p class="subtitle">Captura los datos y genera el PDF institucional listo para imprimir.</p>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="install-btn hidden" id="installBtn">Instalar app</button>
+      <span class="status" id="saveStatus">Borrador local</span>
+    </div>
+  </header>
+
+  <div class="mobile-tip hidden" id="iosInstallTip">
+    <strong>En iPhone/iPad:</strong> para instalarla, abre esta página en Safari, toca Compartir y elige <b>Agregar a pantalla de inicio</b>.
+    <button type="button" id="closeIosTip" aria-label="Cerrar aviso">×</button>
+  </div>
+
+  <main class="layout">
+    <section class="panel form-panel">
+      <form id="cedulaForm" novalidate>
+        <div class="section-title">
+          <div><span>1</span><h2>Datos de la visita</h2></div>
+          <p>Los campos con * son obligatorios.</p>
+        </div>
+
+        <div class="grid grid-2">
+          <label class="field field-wide">
+            <span>Unidad *</span>
+            <select id="unidad" required>
+              <option value="">Seleccionar unidad</option>
+              <option>CIEFD</option>
+              <option>Guardería Ordinaria G-001 Celaya</option>
+              <option>Guardería Ordinaria G-001 León</option>
+              <option>Planta de Lavado Regional León</option>
+              <option>Subdelegación Celaya</option>
+              <option>Subdelegación Guanajuato</option>
+              <option>Subdelegación Irapuato</option>
+              <option>Subdelegación León</option>
+              <option>Subdelegación Salamanca</option>
+              <option>Sede Delegacional OOAD Guanajuato</option>
+              <option>Tienda IMSS-SNTSS Celaya</option>
+              <option>Tienda IMSS-SNTSS León</option>
+              <option>HGZ No. 10 Guanajuato</option>
+              <option>UMF No. 11 San Miguel de Allende</option>
+              <option>UMF No. 23 Apaseo el Grande</option>
+              <option>UMF No. 47 León</option>
+              <option>UMF No. 49 Celaya</option>
+              <option>UMF No. 51 León</option>
+              <option>UMF No. 53 León</option>
+              <option>UMAA No. 55 León</option>
+              <option>UMF No. 56 León</option>
+              <option>UMF No. 57 León</option>
+              <option>HGR No. 58 León</option>
+              <option>UMF No. 59 Celaya</option>
+              <option>UMF No. 60 León</option>
+              <option value="__otra__">Otra unidad...</option>
+            </select>
+          </label>
+
+          <label class="field field-wide hidden" id="otraUnidadWrap">
+            <span>Especificar otra unidad *</span>
+            <input id="otraUnidad" type="text" maxlength="90" placeholder="Escribe el nombre de la unidad" />
+          </label>
+
+          <label class="field">
+            <span>Folio *</span>
+            <input id="folio" type="text" required maxlength="25" placeholder="Ej. 001" />
+          </label>
+          <label class="field">
+            <span>Fecha *</span>
+            <input id="fecha" type="date" required />
+          </label>
+          <label class="field">
+            <span>Hora de inicio *</span>
+            <input id="horaInicio" type="time" required />
+          </label>
+          <label class="field">
+            <span>Hora de término *</span>
+            <input id="horaTermino" type="time" required />
+          </label>
+        </div>
+
+        <div class="section-title section-gap">
+          <div><span>2</span><h2>Asistentes</h2></div>
+          <p>La columna Firma permanecerá vacía en el PDF.</p>
+        </div>
+
+        <div class="attendees" id="attendees"></div>
+        <button type="button" class="secondary small" id="addAttendee">+ Agregar asistente</button>
+        <p class="hint" id="attendeeHint">Puedes agregar hasta 12 asistentes.</p>
+
+        <div class="section-title section-gap">
+          <div><span>3</span><h2>Resultados de la asesoría</h2></div>
+          <p>El texto se ajustará automáticamente al espacio disponible.</p>
+        </div>
+
+        <div class="stack">
+          <label class="field">
+            <span>Hallazgos derivados de la revisión del PII y PO's</span>
+            <textarea id="hallazgos" rows="5" maxlength="1200" placeholder="Escribe los hallazgos..."></textarea>
+            <small><b data-count-for="hallazgos">0</b>/1200</small>
+          </label>
+          <label class="field">
+            <span>Áreas de oportunidad</span>
+            <textarea id="areas" rows="5" maxlength="1200" placeholder="Escribe las áreas de oportunidad..."></textarea>
+            <small><b data-count-for="areas">0</b>/1200</small>
+          </label>
+          <label class="field">
+            <span>Compromisos del personal asesor</span>
+            <textarea id="compromisos" rows="4" maxlength="900" placeholder="Escribe los compromisos..."></textarea>
+            <small><b data-count-for="compromisos">0</b>/900</small>
+          </label>
+          <label class="field">
+            <span>Buenas prácticas relevantes para compartir con el equipo de la CC</span>
+            <textarea id="buenasPracticas" rows="4" maxlength="900" placeholder="Escribe las buenas prácticas..."></textarea>
+            <small><b data-count-for="buenasPracticas">0</b>/900</small>
+          </label>
+          <label class="field">
+            <span>Seguimiento a los compromisos del asesor durante la rendición de cuentas mensual</span>
+            <textarea id="seguimiento" rows="4" maxlength="900" placeholder="Escribe el seguimiento..."></textarea>
+            <small><b data-count-for="seguimiento">0</b>/900</small>
+          </label>
+        </div>
+
+        <div id="message" class="message hidden" role="status"></div>
+
+        <div class="actions">
+          <button type="button" class="ghost" id="clearBtn">Limpiar</button>
+          <button type="button" class="secondary" id="previewBtn">Vista previa</button>
+          <button type="submit" class="primary" id="generateBtn">Generar / compartir PDF</button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="panel preview-panel">
+      <div class="preview-heading">
+        <div>
+          <p class="eyebrow">Documento</p>
+          <h2>Vista previa</h2>
+        </div>
+        <span class="pill">2 páginas · Carta</span>
+      </div>
+      <div class="preview-empty" id="previewEmpty">
+        <div class="doc-icon">PDF</div>
+        <h3>Aún no hay vista previa</h3>
+        <p>Captura los datos y presiona “Vista previa”.</p>
+      </div>
+      <iframe id="pdfPreview" title="Vista previa del PDF" class="hidden"></iframe>
+    </aside>
+  </main>
+
+  <footer>
+    Versión móvil/PWA · El borrador se guarda únicamente en este dispositivo. Tras la primera carga completa, la app puede funcionar sin conexión.
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <script src="template-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

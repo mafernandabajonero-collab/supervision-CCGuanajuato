@@ -1,0 +1,30 @@
+CÉDULA DE SUPERVISIÓN DE ASESORÍA - VERSIÓN 2 MÓVIL / PWA
+
+Esta versión está preparada para computadora, iPhone y iPad.
+
+IMPORTANTE PARA IPHONE/IPAD
+La instalación como app requiere que estos archivos estén publicados en una dirección HTTPS.
+No basta con abrir index.html directamente desde la app Archivos de iOS.
+
+Una vez publicada:
+1. Abre la dirección en Safari.
+2. Espera a que la app cargue completamente la primera vez con Internet.
+3. Toca el botón Compartir de Safari.
+4. Elige "Agregar a pantalla de inicio".
+5. Abre el nuevo icono de "Cédula Supervisión".
+6. Después de la primera carga completa, los archivos principales quedan guardados para uso sin conexión.
+
+GENERAR PDF EN IPHONE/IPAD
+Al tocar "Generar / compartir PDF", la app intenta abrir el menú nativo de iOS para que puedas:
+- Guardar en Archivos.
+- Imprimir.
+- Compartir por Mail, WhatsApp, Teams u otras apps instaladas.
+Si el menú nativo no está disponible, abre el PDF en una pestaña para usar el botón Compartir.
+
+COMPUTADORA
+Puede abrirse desde un servidor web en Chrome/Edge/Safari. Para probar localmente con funciones PWA, usa localhost; abrir index.html con file:// permite usar el formulario, pero no instalar la PWA ni activar el modo offline.
+
+ARCHIVOS PARA PUBLICAR
+Sube toda esta carpeta conservando su estructura: index.html, app.js, styles.css, template-data.js, manifest.webmanifest, service-worker.js e icons/.
+
+La app sigue utilizando pdf-lib desde jsDelivr en la primera carga; el Service Worker intenta guardarla en caché para los siguientes usos sin conexión.
